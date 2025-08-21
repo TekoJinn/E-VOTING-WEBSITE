@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style/MainPage.css" />
+    <title>Detail Paslon</title>
+  </head>
+  <body>
+    <form action="/vote" method="post">
+      <div class="card-container" id="card-container">
+        <div class="card" id="card">
+          <img src="https://via.placeholder.com/250x160" alt="Gambar 1" />
+          <h3>GANJAR - MAHFUD</h3>
+          <p>Pasangan Ganjar Pranowo & Mahfud MD</p>
+          <div class="btn-group">
+            <button class="detail-btn" onclick="openModal(1)">Detail</button>
+            <button type="button" class="vote-btn" onclick="userVote('1')">
+              Vote
+            </button>
+          </div>
+        </div>
+
+        <div class="card" id="card">
+          <img src="https://via.placeholder.com/250x160" alt="Gambar 2" />
+          <h3>PRABOWO - GIBRAN</h3>
+          <p>Pasangan Prabowo Subianto & Gibran Rakabuming Raka</p>
+          <div class="btn-group">
+            <button class="detail-btn" onclick="openModal(2)">Detail</button>
+            <button type="button" class="vote-btn" onclick="userVote('2')">
+              Vote
+            </button>
+          </div>
+        </div>
+
+        <div class="card" id="card">
+          <img src="https://via.placeholder.com/250x160" alt="Gambar 3" />
+          <h3>ANIES - IMIN</h3>
+          <p>Pasangan Anies Baswedan & Muhaimin Iskandar</p>
+          <div class="btn-group">
+            <button class="detail-btn" onclick="openModal(3)">Detail</button>
+            <button type="button" class="vote-btn" onclick="userVote('3')">
+              Vote
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div id="modal-container">
+      <div class="modal-card">
+        <button type="submit" class="close-btn" onclick="closeModal()">
+          X
+        </button>
+        <h2 id="modalTitle">GANJAR PRANOWO DAN MAHFUD MD</h2>
+        <p id="modalDesc"></p>
+      </div>
+    </div>
+  </body>
+  <script>
+    const dataList = {
+      1: {
+        title: "GANJAR PRANOWO DAN MAHFUD MD",
+        description:
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do",
+      },
+      2: {
+        title: "PRABOWO SUBIANTO DAN GIBRAN RAKABUMING RAKA",
+        description:
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do",
+      },
+      3: {
+        title: "ANIESS BASWEDAN DAN MUAHIMIN ISKANDAR",
+        description:
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do",
+      },
+    };
+
+    function openModal(cardId) {
+      document.getElementById("modalTitle").innerText = dataList[cardId].title;
+      document.getElementById("modalDesc").innerText =
+        dataList[cardId].description;
+      document.getElementById("modal-container").style.display = "flex";
+      document.getElementById("card-container").style.display = "none";
+    }
+
+    function closeModal() {
+      document.getElementById("modal-container").style.display = "none";
+      document.getElementById("card-container").style.display = "flex";
+    }
+
+    function userVote(candidate) {
+      fetch("/vote", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ candidate }),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          alert("Vote Berhasil");
+          if (data.success) {
+            window.location.href = data.redirect;
+          }
+        });
+    }
+
+    // Cegah cache (supaya browser tidak simpan halaman untuk back)
+    if (window.history.replaceState) {
+      window.history.replaceState(null, "", window.location.href);
+    }
+    window.history.pushState(null, "", window.location.href);
+    window.onpopstate = function () {
+      window.history.pushState(null, "", window.location.href);
+    };
+  </script>
+</html>
